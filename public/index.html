@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f5f7">
+  <meta name="description" content="Локальный планировщик телекоммуникационных стоек: объекты, оборудование и схема монтажа.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rack Studio — схема вашей стойки</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/rack-wizard.css">
+  <link rel="stylesheet" href="/shelf.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Перейти к схеме</a>
+  <header class="app-header">
+    <a class="brand" href="/" aria-label="Rack Studio — главная"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>rack<span class="brand-light">studio</span><small>ПРОСТРАНСТВО ДЛЯ ПОРЯДКА</small></span></a>
+    <span class="header-caption">Конфигуратор стоек <span class="version">v1.0.0</span></span>
+    <div class="local-status"><span class="status-dot"></span><span id="save-status">Локальное сохранение</span></div>
+    <button class="icon-button" id="help" aria-label="Как пользоваться приложением"></button>
+  </header>
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Ваши стойки">
+      <div class="sidebar-heading"><span class="eyebrow">МОИ ОБЪЕКТЫ</span><span id="rack-count" class="count">1</span></div>
+      <button id="new-rack" class="button new-rack"></button>
+      <nav id="rack-list" aria-label="Список стоек"></nav>
+      <div class="sidebar-bottom">
+        <div class="local-note"><span id="local-icon"></span><div><strong>Ваш рабочий блокнот</strong><p>Схемы хранятся на этом компьютере. Скачивайте копии для переноса.</p></div></div>
+        <button class="text-button" id="import-button"></button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+        <div class="sidebar-foot">RACK STUDIO <span>СОБРАНО С ТОЧНОСТЬЮ</span></div>
+      </div>
+    </aside>
+    <main id="workspace" class="workspace" tabindex="-1">
+      <section class="workspace-heading">
+        <div class="breadcrumb">Мои объекты <span>/</span> <span id="object-breadcrumb"></span></div>
+        <div class="title-row"><div><div class="title-kicker">СХЕМА МОНТАЖА <span id="demo-badge" class="demo-badge">ПРИМЕР</span></div><h1 id="rack-name"></h1><p id="rack-location"></p></div><button class="icon-button" id="edit-rack" aria-label="Настроить стойку"></button></div>
+        <div class="workspace-toolbar"><div class="view-label"><span id="view-icon"></span> Вид спереди <span class="view-dot"></span></div><div class="toolbar-actions"><button class="button button-small" id="export"></button><button class="button button-small" id="print"></button></div></div>
+      </section>
+      <section class="canvas" aria-label="Интерактивная схема стойки">
+        <div class="canvas-top"><span class="canvas-label">19″ RACK ELEVATION</span><button id="rack-settings" class="spec-button"></button></div>
+        <div class="rack-scene" id="rack-scene"></div>
+        <div class="canvas-instruction" id="canvas-instruction"></div>
+        <div class="canvas-bottom"><span><i class="legend-dot occupied"></i> Оборудование</span><span><i class="legend-dot empty"></i> Свободные юниты</span><span class="scale-label">1U = 44,45 мм</span></div>
+      </section>
+      <footer class="workspace-footer"><span id="equipment-summary"></span><button class="text-button" id="show-list">Спецификация <span aria-hidden="true">↗</span></button></footer>
+      <section id="specification" class="specification" hidden aria-label="Спецификация оборудования"></section>
+    </main>
+    <aside class="inspector" aria-label="Оборудование и свойства"><div id="inspector-content"></div></aside>
+  </div>
+  <dialog id="rack-dialog" aria-labelledby="rack-dialog-title"><form id="rack-form"></form></dialog>
+  <dialog id="equipment-dialog" aria-labelledby="equipment-dialog-title"><form id="equipment-form">
+    <div class="dialog-heading"><div><span class="eyebrow">ОБОРУДОВАНИЕ · <span id="equipment-position"></span></span><h2 id="equipment-dialog-title">Что разместить?</h2></div><button type="button" class="icon-button close-dialog" aria-label="Закрыть"></button></div>
+    <div id="equipment-fields"></div>
+    <p class="form-error" id="equipment-error" role="alert"></p>
+    <div class="dialog-footer"><button type="button" class="button close-dialog">Отмена</button><button class="button primary" type="submit">Установить в стойку</button></div>
+  </form></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">Всё на своих местах.</h2><button class="icon-button close-dialog" aria-label="Закрыть"></button></div><ol class="help-steps"><li><strong>Создайте стойку.</strong><p>Укажите объект, название, тип и размеры шкафа.</p></li><li><strong>Заполните схему.</strong><p>Перетащите устройство из библиотеки в стойку. Уже установленное можно перетащить на другие юниты. Соседние устройства временно освобождают место и возвращаются обратно, если вести устройство дальше. Отпускание фиксирует всю перестановку; Esc отменяет перенос. Для точной настройки нажмите на устройство: модель, высоту и нижний юнит можно изменить в свойствах.</p></li><li><strong>Сохраните копию.</strong><p>Изменения сохраняются в программе. «Экспорт» скачивает все ваши стойки в JSON; «Загрузить схему» возвращает их в приложение.</p></li></ol><p class="field-note">Это схема размещения в U, а не проверка совместимости оборудования. Глубину, нагрузку и крепления нужно проверить отдельно.</p><button class="button primary close-dialog">Понятно, начнём</button></dialog>
+  <div id="drag-feedback" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast" id="toast" role="status" hidden><span id="toast-message"></span><button id="undo" hidden>Отменить</button><button class="toast-close" id="toast-close" aria-label="Закрыть уведомление">×</button></div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "appId": "io.github.laskinss27.rackstudio",
+  "productName": "Rack Studio",
+  "copyright": "Copyright © Rack Studio",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "desktop/**/*",
+    "public/**/*",
+    "package.json"
+  ],
+  "win": {
+    "icon": "build/icon.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "nsis": {
+    "artifactName": "Rack-Studio-Setup-${version}-${arch}.${ext}",
+    "oneClick": true,
+    "perMachine": false,
+    "deleteAppDataOnUninstall": false,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true
+  }
+}

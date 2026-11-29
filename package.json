@@ -1,0 +1,24 @@
+{
+  "name": "rack-studio-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline desktop planner for 19-inch equipment racks",
+  "license": "UNLICENSED",
+  "author": "Rack Studio",
+  "type": "module",
+  "main": "desktop/main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.mjs",
+    "test:desktop": "node scripts/smoke-desktop.mjs",
+    "dist:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.65.1"
+  }
+}
